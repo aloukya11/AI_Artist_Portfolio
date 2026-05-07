@@ -71,90 +71,101 @@ if (contactSection) {
 }
 
 // AI collections modal gallery
+const projectAssetMap = import.meta.glob('./Projects/**/*.{png,jpg,jpeg,webp,avif}', {
+    eager: true,
+    query: '?url',
+    import: 'default'
+});
+
+const projectAssetUrl = (path) => {
+    const key = `.${path}`;
+    return projectAssetMap[key] || path;
+};
+
 const collections = {
     chinese: {
         title: 'CHINESE',
         images: [
-            '/Projects/chinese/girl flower.png',
-            '/Projects/chinese/girl horse.png',
-            '/Projects/chinese/girl sword.png',
-            '/Projects/chinese/old lady.png',
-            '/Projects/chinese/women fire.png',
-            '/Projects/chinese/tea women.png',
-            '/Projects/chinese/women.png'
+            projectAssetUrl('/Projects/chinese/girl flower.png'),
+            projectAssetUrl('/Projects/chinese/girl horse.png'),
+            projectAssetUrl('/Projects/chinese/girl sword.png'),
+            projectAssetUrl('/Projects/chinese/old lady.png'),
+            projectAssetUrl('/Projects/chinese/women fire.png'),
+            projectAssetUrl('/Projects/chinese/tea women.png'),
+            projectAssetUrl('/Projects/chinese/women.png')
         ]
     },
     egyptian: {
         title: 'EGYPTIAN GODS',
         images: [
-            '/Projects/Egyptian gods/God1.png',
-            '/Projects/Egyptian gods/god2.png',
-            '/Projects/Egyptian gods/God 3.png',
-            '/Projects/Egyptian gods/space ship.png',
-            '/Projects/Egyptian gods/women god.png'
+            projectAssetUrl('/Projects/Egyptian gods/God1.png'),
+            projectAssetUrl('/Projects/Egyptian gods/god2.png'),
+            projectAssetUrl('/Projects/Egyptian gods/God 3.png'),
+            projectAssetUrl('/Projects/Egyptian gods/space ship.png'),
+            projectAssetUrl('/Projects/Egyptian gods/women god.png')
         ]
     },
     indian: {
         title: 'INDIAN GODS',
         images: [
-            '/Projects/Indian Gods/krishna.png',
-            '/Projects/Indian Gods/shive.png',
-            '/Projects/Indian Gods/vishnu.png',
-            '/Projects/Indian Gods/krishna shiva brama.png',
-            '/Projects/Indian Gods/vishunu.png',
-            '/Projects/Indian Gods/shiva 2.png',
-            '/Projects/Indian Gods/vishnu 2.png'
+            projectAssetUrl('/Projects/Indian Gods/krishna.png'),
+            projectAssetUrl('/Projects/Indian Gods/shive.png'),
+            projectAssetUrl('/Projects/Indian Gods/vishnu.png'),
+            projectAssetUrl('/Projects/Indian Gods/krishna shiva brama.png'),
+            projectAssetUrl('/Projects/Indian Gods/vishunu.png'),
+            projectAssetUrl('/Projects/Indian Gods/shiva 2.png'),
+            projectAssetUrl('/Projects/Indian Gods/vishnu 2.png')
         ]
     },
     gojo: {
         title: 'GOJO',
         images: [
-            '/Projects/Gojo my interpertation/1.jpg',
-            '/Projects/Gojo my interpertation/2.jpg',
-            '/Projects/Gojo my interpertation/3.jpg',
-            '/Projects/Gojo my interpertation/4.jpg',
-            '/Projects/Gojo my interpertation/5.jpg'
+            projectAssetUrl('/Projects/Gojo my interpertation/1.jpg'),
+            projectAssetUrl('/Projects/Gojo my interpertation/2.jpg'),
+            projectAssetUrl('/Projects/Gojo my interpertation/3.jpg'),
+            projectAssetUrl('/Projects/Gojo my interpertation/4.jpg'),
+            projectAssetUrl('/Projects/Gojo my interpertation/5.jpg')
         ]
     },
     superheros: {
         title: 'SUPER HEROS',
         images: [
-            '/Projects/Super Heros/black panther.jpg',
-            '/Projects/Super Heros/captain america.jpg',
-            '/Projects/Super Heros/ironman.jpg',
-            '/Projects/Super Heros/spiderman.jpg',
-            '/Projects/Super Heros/tanos.jpg',
-            '/Projects/Super Heros/tree.jpg',
-            '/Projects/Super Heros/tree 2.jpg',
-            '/Projects/Super Heros/warrior.jpg'
+            projectAssetUrl('/Projects/Super Heros/black panther.jpg'),
+            projectAssetUrl('/Projects/Super Heros/captain america.jpg'),
+            projectAssetUrl('/Projects/Super Heros/ironman.jpg'),
+            projectAssetUrl('/Projects/Super Heros/spiderman.jpg'),
+            projectAssetUrl('/Projects/Super Heros/tanos.jpg'),
+            projectAssetUrl('/Projects/Super Heros/tree.jpg'),
+            projectAssetUrl('/Projects/Super Heros/tree 2.jpg'),
+            projectAssetUrl('/Projects/Super Heros/warrior.jpg')
         ]
     },
     anime: {
         title: 'ANIME',
         images: [
-            '/Projects/Anime/add_the_colour_of_the_202605020603.jpeg',
-            '/Projects/Anime/add_the_colours_in_the_202605020605.jpeg',
-            '/Projects/Anime/add_the_colours_of_the_202605020605.jpeg',
-            '/Projects/Anime/remove_the_pipe_2K_202605020604.jpeg'
+            projectAssetUrl('/Projects/Anime/add_the_colour_of_the_202605020603.jpeg'),
+            projectAssetUrl('/Projects/Anime/Add_the_colours_in_the_202605020605.jpeg'),
+            projectAssetUrl('/Projects/Anime/add_the_colours_of_the_202605020605.jpeg'),
+            projectAssetUrl('/Projects/Anime/remove_the_pipe_2K_202605020604.jpeg')
         ]
     },
     oceandreams: {
         title: 'OCEAN DREAMS',
         images: [
-            '/Projects/ocean dreams/1.jpeg',
-            '/Projects/ocean dreams/2.jpeg',
-            '/Projects/ocean dreams/3.jpeg',
-            '/Projects/ocean dreams/4.jpeg',
-            '/Projects/ocean dreams/5.jpeg'
+            projectAssetUrl('/Projects/ocean dreams/1.jpeg'),
+            projectAssetUrl('/Projects/ocean dreams/2.jpeg'),
+            projectAssetUrl('/Projects/ocean dreams/3.jpeg'),
+            projectAssetUrl('/Projects/ocean dreams/4.jpeg'),
+            projectAssetUrl('/Projects/ocean dreams/5.jpeg')
         ]
     },
     painting: {
         title: 'PAINTING',
         images: [
-            '/Projects/Painting/1.jpg',
-            '/Projects/Painting/2.jpg',
-            '/Projects/Painting/3.jpg',
-            '/Projects/Painting/4.jpg'
+            projectAssetUrl('/Projects/Painting/1.jpg'),
+            projectAssetUrl('/Projects/Painting/2.jpg'),
+            projectAssetUrl('/Projects/Painting/3.jpg'),
+            projectAssetUrl('/Projects/Painting/4.jpg')
         ]
     }
 };
