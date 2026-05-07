@@ -60,50 +60,284 @@ if (creativesSection) {
     observer.observe(creativesSection);
 }
 
+const staticAdsSection = document.getElementById('static-ads');
+if (staticAdsSection) {
+    observer.observe(staticAdsSection);
+}
+
 const contactSection = document.getElementById('contact');
 if (contactSection) {
     observer.observe(contactSection);
 }
 
+// AI collections modal gallery
+const collections = {
+    chinese: {
+        title: 'CHINESE',
+        images: [
+            '/Projects/chinese/girl flower.png',
+            '/Projects/chinese/girl horse.png',
+            '/Projects/chinese/girl sword.png',
+            '/Projects/chinese/old lady.png',
+            '/Projects/chinese/women fire.png',
+            '/Projects/chinese/tea women.png',
+            '/Projects/chinese/women.png'
+        ]
+    },
+    egyptian: {
+        title: 'EGYPTIAN GODS',
+        images: [
+            '/Projects/Egyptian gods/God1.png',
+            '/Projects/Egyptian gods/god2.png',
+            '/Projects/Egyptian gods/God 3.png',
+            '/Projects/Egyptian gods/space ship.png',
+            '/Projects/Egyptian gods/women god.png'
+        ]
+    },
+    indian: {
+        title: 'INDIAN GODS',
+        images: [
+            '/Projects/Indian Gods/krishna.png',
+            '/Projects/Indian Gods/shive.png',
+            '/Projects/Indian Gods/vishnu.png',
+            '/Projects/Indian Gods/krishna shiva brama.png',
+            '/Projects/Indian Gods/vishunu.png',
+            '/Projects/Indian Gods/shiva 2.png',
+            '/Projects/Indian Gods/vishnu 2.png'
+        ]
+    },
+    gojo: {
+        title: 'GOJO',
+        images: [
+            '/Projects/Gojo my interpertation/1.jpg',
+            '/Projects/Gojo my interpertation/2.jpg',
+            '/Projects/Gojo my interpertation/3.jpg',
+            '/Projects/Gojo my interpertation/4.jpg',
+            '/Projects/Gojo my interpertation/5.jpg'
+        ]
+    },
+    superheros: {
+        title: 'SUPER HEROS',
+        images: [
+            '/Projects/Super Heros/black panther.jpg',
+            '/Projects/Super Heros/captain america.jpg',
+            '/Projects/Super Heros/ironman.jpg',
+            '/Projects/Super Heros/spiderman.jpg',
+            '/Projects/Super Heros/tanos.jpg',
+            '/Projects/Super Heros/tree.jpg',
+            '/Projects/Super Heros/tree 2.jpg',
+            '/Projects/Super Heros/warrior.jpg'
+        ]
+    },
+    anime: {
+        title: 'ANIME',
+        images: [
+            '/Projects/Anime/add_the_colour_of_the_202605020603.jpeg',
+            '/Projects/Anime/add_the_colours_in_the_202605020605.jpeg',
+            '/Projects/Anime/add_the_colours_of_the_202605020605.jpeg',
+            '/Projects/Anime/remove_the_pipe_2K_202605020604.jpeg'
+        ]
+    },
+    oceandreams: {
+        title: 'OCEAN DREAMS',
+        images: [
+            '/Projects/ocean dreams/1.jpeg',
+            '/Projects/ocean dreams/2.jpeg',
+            '/Projects/ocean dreams/3.jpeg',
+            '/Projects/ocean dreams/4.jpeg',
+            '/Projects/ocean dreams/5.jpeg'
+        ]
+    },
+    painting: {
+        title: 'PAINTING',
+        images: [
+            '/Projects/Painting/1.jpg',
+            '/Projects/Painting/2.jpg',
+            '/Projects/Painting/3.jpg',
+            '/Projects/Painting/4.jpg'
+        ]
+    }
+};
+
+const collectionButtons = document.querySelectorAll('.creative-collection');
+const collectionModal = document.getElementById('collection-modal');
+const collectionGallery = document.getElementById('collection-gallery');
+const collectionTitle = document.getElementById('collection-title');
+const collectionClose = document.getElementById('collection-close');
+const collectionFeatured = document.getElementById('collection-featured');
+const viewerPrev = document.getElementById('viewer-prev');
+const viewerNext = document.getElementById('viewer-next');
+
+let activeSet = null;
+let activeIndex = 0;
+
+const closeCollectionModal = () => {
+    if (!collectionModal) return;
+    collectionModal.classList.remove('open');
+    collectionModal.setAttribute('aria-hidden', 'true');
+};
+
+const renderFeaturedImage = () => {
+    if (!activeSet || !collectionFeatured) return;
+    const src = activeSet.images[activeIndex];
+    collectionFeatured.src = src;
+    collectionFeatured.alt = `${activeSet.title} ${activeIndex + 1}`;
+
+    const thumbs = collectionGallery.querySelectorAll('img');
+    thumbs.forEach((thumb, index) => {
+        thumb.classList.toggle('active-thumb', index === activeIndex);
+    });
+};
+
+const showPrevImage = () => {
+    if (!activeSet) return;
+    activeIndex = (activeIndex - 1 + activeSet.images.length) % activeSet.images.length;
+    renderFeaturedImage();
+};
+
+const showNextImage = () => {
+    if (!activeSet) return;
+    activeIndex = (activeIndex + 1) % activeSet.images.length;
+    renderFeaturedImage();
+};
+
+if (collectionButtons.length && collectionModal && collectionGallery && collectionTitle && collectionClose) {
+    collectionButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+            const key = button.dataset.collection;
+            const set = collections[key];
+            if (!set) return;
+
+            activeSet = set;
+            activeIndex = 0;
+            collectionTitle.textContent = set.title;
+            collectionGallery.innerHTML = '';
+
+            set.images.forEach((src, index) => {
+                const img = document.createElement('img');
+                img.src = src;
+                img.alt = `${set.title} ${index + 1}`;
+                img.loading = 'lazy';
+                img.addEventListener('click', () => {
+                    activeIndex = index;
+                    renderFeaturedImage();
+                });
+                collectionGallery.appendChild(img);
+            });
+
+            renderFeaturedImage();
+            collectionModal.classList.add('open');
+            collectionModal.setAttribute('aria-hidden', 'false');
+        });
+    });
+
+    collectionClose.addEventListener('click', closeCollectionModal);
+    if (viewerPrev) viewerPrev.addEventListener('click', showPrevImage);
+    if (viewerNext) viewerNext.addEventListener('click', showNextImage);
+
+    collectionModal.addEventListener('click', (event) => {
+        if (event.target === collectionModal) {
+            closeCollectionModal();
+        }
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            closeCollectionModal();
+        }
+        if (collectionModal.classList.contains('open') && event.key === 'ArrowLeft') {
+            showPrevImage();
+        }
+        if (collectionModal.classList.contains('open') && event.key === 'ArrowRight') {
+            showNextImage();
+        }
+    });
+}
+
 // Video Playback Management
-const videoObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        const video = entry.target;
-        if (entry.isIntersecting) {
-            video.play().catch(e => console.log("Autoplay blocked:", e));
+const adItems = document.querySelectorAll('.ad-item');
+adItems.forEach(item => {
+    const video = item.querySelector('video');
+    const overlay = item.querySelector('.ad-overlay');
+    
+    item.addEventListener('click', (e) => {
+        // If they click on the video itself (not the overlay), let the native controls handle it
+        if (e.target === video) return;
+        
+        if (video.paused) {
+            video.play().catch(err => console.error("Error playing video:", err));
         } else {
             video.pause();
         }
     });
-}, { threshold: 0.5 });
 
-document.querySelectorAll('.ad-item video').forEach(video => {
-    videoObserver.observe(video);
+    video.addEventListener('play', () => {
+        item.classList.add('is-playing');
+    });
+
+    video.addEventListener('pause', () => {
+        item.classList.remove('is-playing');
+    });
+    
+    // Keep videos lightweight until user interaction
+    video.preload = 'metadata';
 });
 
-// Word Reveal for About Section
-const revealText = document.querySelector('.reveal-text');
-if (revealText) {
-    const text = revealText.textContent;
-    revealText.innerHTML = ''; // Clear text
-    
-    // Split by words
-    text.split(' ').forEach((word, index) => {
+// Word reveal for About section paragraphs
+const revealParagraphs = document.querySelectorAll('#about .reveal-text');
+
+const wrapTextNodeWords = (textNode, parent) => {
+    const normalized = textNode.textContent.replace(/\s+/g, ' ').trim();
+    if (!normalized) return;
+
+    normalized.split(' ').forEach((word) => {
         const span = document.createElement('span');
         span.textContent = word;
-        span.style.transitionDelay = `${index * 0.05}s`; // Staggered reveal
-        revealText.appendChild(span);
-        // Add a space after each word
-        revealText.appendChild(document.createTextNode(' '));
+        parent.appendChild(span);
+        parent.appendChild(document.createTextNode(' '));
     });
-}
+};
 
-// Handle class toggling for revealed words
+const wrapWordsPreserveMarkup = (sourceNode, targetNode) => {
+    sourceNode.childNodes.forEach((child) => {
+        if (child.nodeType === Node.TEXT_NODE) {
+            wrapTextNodeWords(child, targetNode);
+            return;
+        }
+
+        if (child.nodeType === Node.ELEMENT_NODE) {
+            const cloned = document.createElement(child.tagName.toLowerCase());
+            for (const attr of child.attributes) {
+                cloned.setAttribute(attr.name, attr.value);
+            }
+            wrapWordsPreserveMarkup(child, cloned);
+            targetNode.appendChild(cloned);
+            targetNode.appendChild(document.createTextNode(' '));
+        }
+    });
+};
+
+revealParagraphs.forEach((paragraph) => {
+    const template = paragraph.cloneNode(true);
+    paragraph.innerHTML = '';
+    wrapWordsPreserveMarkup(template, paragraph);
+});
+
 const wrapReveal = () => {
-    if (aboutSection && aboutSection.classList.contains('visible')) {
-        const spans = revealText.querySelectorAll('span');
-        spans.forEach(span => span.classList.add('revealed'));
-    }
+    if (!aboutSection || !aboutSection.classList.contains('visible')) return;
+
+    revealParagraphs.forEach((paragraph, index) => {
+        setTimeout(() => {
+            paragraph.classList.add('para-revealed');
+        }, index * 140);
+    });
+
+    const allWords = document.querySelectorAll('#about .reveal-text span');
+    allWords.forEach((span, index) => {
+        setTimeout(() => {
+            span.classList.add('revealed');
+        }, 220 + (index * 45));
+    });
 };
 
 // Check for reveal on scroll (or within observer)
@@ -113,7 +347,7 @@ const aboutObserver = new IntersectionObserver((entries) => {
             wrapReveal();
         }
     });
-}, { threshold: 0.5 });
+}, { threshold: 0.35 });
 
 if (aboutSection) {
     aboutObserver.observe(aboutSection);
@@ -121,13 +355,44 @@ if (aboutSection) {
 
 // Navbar scroll effect
 const navbar = document.querySelector('.navbar');
+const navItems = document.querySelectorAll('.nav-item');
+const sectionToNav = {
+    home: 'home',
+    about: 'about',
+    projects: 'projects',
+    ads: 'projects',
+    creatives: 'projects',
+    'static-ads': 'projects',
+    contact: 'contact'
+};
+const trackedSectionIds = Object.keys(sectionToNav);
+
+const setActiveNav = () => {
+    let currentNav = 'home';
+    trackedSectionIds.forEach((id) => {
+        const section = document.getElementById(id);
+        if (!section) return;
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= 140 && rect.bottom >= 140) {
+            currentNav = sectionToNav[id];
+        }
+    });
+
+    navItems.forEach((item) => {
+        const target = item.getAttribute('href')?.replace('#', '');
+        item.classList.toggle('active', target === currentNav);
+    });
+};
+
 window.addEventListener('scroll', () => {
     if (window.scrollY > 50) {
         navbar.classList.add('scrolled');
     } else {
         navbar.classList.remove('scrolled');
     }
+    setActiveNav();
 });
+setActiveNav();
 
 // Log for confirmation
 console.log('Portfolio initialized with 3D interactions and polished UI');

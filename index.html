@@ -1,15 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Maye | AI Artist Portfolio</title>
-    <meta name="description" content="Portfolio of Maye, an AI-Artist driven by crafting striking and unforgettable projects.">
+    <meta name="description"
+        content="Portfolio of Maye, an AI-Artist driven by crafting striking and unforgettable projects.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/style.css">
 </head>
+
 <body>
     <div id="app">
         <nav class="navbar">
@@ -44,7 +47,7 @@
                     </a>
                 </div>
             </div>
-            
+
             <div class="scroll-indicator">
                 <span>SCROLL TO VIEW PROJECTS</span>
                 <div class="arrow"></div>
@@ -57,29 +60,29 @@
                 <!-- Row 1: Left to Right -->
                 <div class="marquee-row row-left-to-right">
                     <div class="marquee-content">
-                        <img src="/Projects/a1.jpeg" alt="Project A1">
-                        <img src="/Projects/a2.jpeg" alt="Project A2">
-                        <img src="/Projects/a3.jpeg" alt="Project A3">
-                        <img src="/Projects/a4.jpeg" alt="Project A4">
+                        <img src="/Projects/a1.jpeg" alt="Project A1" loading="lazy">
+                        <img src="/Projects/a2.jpeg" alt="Project A2" loading="lazy">
+                        <img src="/Projects/a3.jpeg" alt="Project A3" loading="lazy">
+                        <img src="/Projects/a4.jpeg" alt="Project A4" loading="lazy">
                         <!-- Duplicate for seamless loop -->
-                        <img src="/Projects/a1.jpeg" alt="Project A1">
-                        <img src="/Projects/a2.jpeg" alt="Project A2">
-                        <img src="/Projects/a3.jpeg" alt="Project A3">
-                        <img src="/Projects/a4.jpeg" alt="Project A4">
+                        <img src="/Projects/a1.jpeg" alt="Project A1" loading="lazy">
+                        <img src="/Projects/a2.jpeg" alt="Project A2" loading="lazy">
+                        <img src="/Projects/a3.jpeg" alt="Project A3" loading="lazy">
+                        <img src="/Projects/a4.jpeg" alt="Project A4" loading="lazy">
                     </div>
                 </div>
                 <!-- Row 2: Right to Left -->
                 <div class="marquee-row row-right-to-left">
                     <div class="marquee-content">
-                        <img src="/Projects/b1.jpeg" alt="Project B1">
-                        <img src="/Projects/b2.jpeg" alt="Project B2">
-                        <img src="/Projects/b3.jpeg" alt="Project B3">
-                        <img src="/Projects/b4.jpeg" alt="Project B4">
+                        <img src="/Projects/b1.jpeg" alt="Project B1" loading="lazy">
+                        <img src="/Projects/b2.jpeg" alt="Project B2" loading="lazy">
+                        <img src="/Projects/b3.jpeg" alt="Project B3" loading="lazy">
+                        <img src="/Projects/b4.jpeg" alt="Project B4" loading="lazy">
                         <!-- Duplicate for seamless loop -->
-                        <img src="/Projects/b1.jpeg" alt="Project B1">
-                        <img src="/Projects/b2.jpeg" alt="Project B2">
-                        <img src="/Projects/b3.jpeg" alt="Project B3">
-                        <img src="/Projects/b4.jpeg" alt="Project B4">
+                        <img src="/Projects/b1.jpeg" alt="Project B1" loading="lazy">
+                        <img src="/Projects/b2.jpeg" alt="Project B2" loading="lazy">
+                        <img src="/Projects/b3.jpeg" alt="Project B3" loading="lazy">
+                        <img src="/Projects/b4.jpeg" alt="Project B4" loading="lazy">
                     </div>
                 </div>
             </div>
@@ -94,7 +97,23 @@
             <div class="about-content">
                 <h2 class="section-title">ABOUT ME</h2>
                 <div class="about-text-container" id="about-text">
-                    <p class="reveal-text">Hi again, I am Anandhamaye. With more than five years of experience in design, i focus on branding, web design, and user experience, i truly enjoy working with businesses that aim to stand out and present their best image. Let's build something incredible together!</p>
+                    <p class="reveal-text">I'm Anandhamaye. Part builder, part artist, fully obsessed with making things
+                        people actually care about.</p>
+                    <p class="reveal-text">I spent 5 years as an SAP admin at HCL, but my curiosity always pulled me
+                        toward how things look and feel more than how things work under the hood. Turns out, I didn't
+                        have to pick just one.</p>
+                    <p class="reveal-text">I made the leap into product management (certified from IIT Patna), and
+                        somewhere in that shift, my creative side woke back up. Hard. That curiosity turned into
+                        full blown experimentation: graphic design, AI art, creative coding, cinematic videos, building
+                        apps and websites, even pottery and scuba diving. If it involves making something from scratch,
+                        I'm probably already halfway through it.</p>
+                    <p class="reveal-text">Now I'm also deep into a creative strategy certification, and honestly?
+                        That's where everything clicked. <strong>Product thinking + brand building + user obsession = the sweet
+                        spot</strong> I didn't know I was chasing.</p>
+                    <p class="reveal-text">I build things. I brand things. I make people feel things.</p>
+                    <p class="reveal-text">I pick up fast, move faster, and love teaming up with people who refuse to
+                        blend in.</p>
+                    <p class="reveal-text"><strong>Got something worth building? Let's make it unforgettable.</strong></p>
                 </div>
                 <div class="about-footer">
                     <a href="#contact">
@@ -108,13 +127,19 @@
         <section class="ads-section" id="ads">
             <h2 class="section-title">VIDEO ADS</h2>
             <div class="ads-grid">
-                <div class="ad-item">
-                    <video src="/Projects/ADS/Video.mov" muted loop playsinline></video>
-                    <div class="ad-overlay"><h3>BRAND STORY</h3></div>
+                <div class="ad-item" id="ugc-ad">
+                    <video src="/Projects/ADS/UGC%20AD_New.mp4" class="ad-video" playsinline controls
+                        preload="metadata" poster="/Projects/ADS/1.png"></video>
+                    <div class="ad-overlay">
+                        <h3>UGC AD</h3>
+                    </div>
                 </div>
-                <div class="ad-item">
-                    <video src="/Projects/ADS/d3946e0323e948efbb24ee5c2f036744.MP4" muted loop playsinline></video>
-                    <div class="ad-overlay"><h3>AI CREATIVE</h3></div>
+                <div class="ad-item" id="broll-ad">
+                    <video src="/Projects/ADS/B-roll%20AD_new.mp4" class="ad-video" playsinline controls
+                        preload="metadata" poster="/Projects/ADS/2.png"></video>
+                    <div class="ad-overlay">
+                        <h3>B-ROLL AD</h3>
+                    </div>
                 </div>
             </div>
         </section>
@@ -122,47 +147,120 @@
         <section class="creatives-section" id="creatives">
             <h2 class="section-title">AI CREATIVES</h2>
             <div class="creatives-grid">
-                <div class="creative-item"><img src="/Projects/Creatives/1.jpeg" alt="AI Creative 1"></div>
-                <div class="creative-item"><img src="/Projects/Creatives/2.jpeg" alt="AI Creative 2"></div>
-                <div class="creative-item"><img src="/Projects/Creatives/3.png" alt="AI Creative 3"></div>
-                <div class="creative-item"><img src="/Projects/Creatives/pink_car.jpg" alt="AI Pink Porsche Creative"></div>
-                <div class="creative-item"><img src="/Projects/Creatives/striped_woman.png" alt="AI Striped Suit Woman Portrait"></div>
-                <div class="creative-item"><img src="/Projects/Creatives/6.png" alt="AI Creative 6"></div>
-                <div class="creative-item"><img src="/Projects/Creatives/7.png" alt="AI Creative 7"></div>
+                <button class="creative-collection" data-collection="chinese">
+                    <img src="/Projects/chinese/girl flower.png" alt="Chinese Collection Cover" loading="lazy">
+                    <span class="collection-name">CHINESE</span>
+                    <span class="collection-count">7 Images</span>
+                    <span class="collection-hint">COLLECTION | CLICK TO VIEW</span>
+                </button>
+                <button class="creative-collection" data-collection="egyptian">
+                    <img src="/Projects/Egyptian gods/God1.png" alt="Egyptian Gods Collection Cover" loading="lazy">
+                    <span class="collection-name">EGYPTIAN GODS</span>
+                    <span class="collection-count">5 Images</span>
+                    <span class="collection-hint">COLLECTION | CLICK TO VIEW</span>
+                </button>
+                <button class="creative-collection" data-collection="indian">
+                    <img src="/Projects/Indian Gods/krishna.png" alt="Indian Gods Collection Cover" loading="lazy">
+                    <span class="collection-name">INDIAN GODS</span>
+                    <span class="collection-count">7 Images</span>
+                    <span class="collection-hint">COLLECTION | CLICK TO VIEW</span>
+                </button>
+                <button class="creative-collection" data-collection="gojo">
+                    <img src="/Projects/Gojo my interpertation/1.jpg" alt="Gojo Collection Cover" loading="lazy">
+                    <span class="collection-name">GOJO</span>
+                    <span class="collection-count">5 Images</span>
+                    <span class="collection-hint">COLLECTION | CLICK TO VIEW</span>
+                </button>
+                <button class="creative-collection" data-collection="superheros">
+                    <img src="/Projects/Super Heros/ironman.jpg" alt="Super Heros Collection Cover" loading="lazy">
+                    <span class="collection-name">SUPER HEROS</span>
+                    <span class="collection-count">8 Images</span>
+                    <span class="collection-hint">COLLECTION | CLICK TO VIEW</span>
+                </button>
+                <button class="creative-collection" data-collection="anime">
+                    <img src="/Projects/Anime/add_the_colour_of_the_202605020603.jpeg" alt="Anime Collection Cover" loading="lazy">
+                    <span class="collection-name">ANIME</span>
+                    <span class="collection-count">4 Images</span>
+                    <span class="collection-hint">COLLECTION | CLICK TO VIEW</span>
+                </button>
+                <button class="creative-collection" data-collection="oceandreams">
+                    <img src="/Projects/ocean dreams/1.jpeg" alt="Ocean Dreams Collection Cover" loading="lazy">
+                    <span class="collection-name">OCEAN DREAMS</span>
+                    <span class="collection-count">5 Images</span>
+                    <span class="collection-hint">COLLECTION | CLICK TO VIEW</span>
+                </button>
+                <button class="creative-collection" data-collection="painting">
+                    <img src="/Projects/Painting/1.jpg" alt="Painting Collection Cover" loading="lazy">
+                    <span class="collection-name">PAINTING</span>
+                    <span class="collection-count">4 Images</span>
+                    <span class="collection-hint">COLLECTION | CLICK TO VIEW</span>
+                </button>
+            </div>
+        </section>
+
+        <div class="collection-modal" id="collection-modal" aria-hidden="true">
+            <div class="collection-modal-content">
+                <button class="collection-close" id="collection-close" aria-label="Close Gallery">&times;</button>
+                <h3 id="collection-title">COLLECTION</h3>
+                <p class="collection-key-hint">Use arrow keys or on-screen buttons</p>
+                <div class="collection-viewer">
+                    <button class="viewer-nav prev" id="viewer-prev" aria-label="Previous Image">&#10094;</button>
+                    <img id="collection-featured" src="" alt="Collection Featured Image">
+                    <button class="viewer-nav next" id="viewer-next" aria-label="Next Image">&#10095;</button>
+                </div>
+                <div class="collection-gallery" id="collection-gallery"></div>
+            </div>
+        </div>
+
+        <section class="static-ads-section" id="static-ads">
+            <h2 class="section-title">MULTIPLE STATIC ADS</h2>
+            <div class="static-ads-grid">
+                <figure class="static-ad-item"><img src="/Projects/Static Ad/Balance foundation.png" alt="Static Ad Balance Foundation" loading="lazy"><figcaption>Balance Foundation</figcaption></figure>
+                <figure class="static-ad-item"><img src="/Projects/Static Ad/balance foundation 2.png" alt="Static Ad Balance Foundation 2" loading="lazy"><figcaption>Balance Foundation II</figcaption></figure>
+                <figure class="static-ad-item"><img src="/Projects/Static Ad/champane lip recharger.png" alt="Static Ad Champagne Lip Recharger" loading="lazy"><figcaption>Champagne Lip Recharger</figcaption></figure>
+                <figure class="static-ad-item"><img src="/Projects/Static Ad/coffe mom 2.png" alt="Static Ad Coffee Mom 2" loading="lazy"><figcaption>Coffee Mom II</figcaption></figure>
+                <figure class="static-ad-item"><img src="/Projects/Static Ad/coffee mom 1.png" alt="Static Ad Coffee Mom 1" loading="lazy"><figcaption>Coffee Mom I</figcaption></figure>
+                <figure class="static-ad-item"><img src="/Projects/Static Ad/eyeshadow crease.png" alt="Static Ad Eyeshadow Crease" loading="lazy"><figcaption>Eyeshadow Crease</figcaption></figure>
+                <figure class="static-ad-item"><img src="/Projects/Static Ad/eyeshadow light.png" alt="Static Ad Eyeshadow Light" loading="lazy"><figcaption>Eyeshadow Light</figcaption></figure>
+                <figure class="static-ad-item"><img src="/Projects/Static Ad/light weight.png" alt="Static Ad Light Weight" loading="lazy"><figcaption>Light Weight</figcaption></figure>
+                <figure class="static-ad-item"><img src="/Projects/Static Ad/Lip Recharger.png" alt="Static Ad Lip Recharger" loading="lazy"><figcaption>Lip Recharger</figcaption></figure>
+                <figure class="static-ad-item"><img src="/Projects/Static Ad/women on the go.png" alt="Static Ad Women On The Go" loading="lazy"><figcaption>Women On The Go</figcaption></figure>
             </div>
         </section>
         <section class="contact-section" id="contact">
             <div class="contact-content">
                 <h2 class="section-title">LET'S CONNECT</h2>
                 <p class="contact-subtitle">AVAILABLE FOR NEW PROJECTS AND COLLABORATIONS</p>
-                
+
                 <div class="contact-grid">
                     <a href="mailto:anandhamayekishore@gmail.com" class="contact-card">
-                        <div class="contact-icon">📧</div>
+                        <div class="contact-icon" aria-hidden="true">E</div>
                         <div class="contact-info">
                             <h4>EMAIL</h4>
                             <p>anandhamayekishore@gmail.com</p>
                         </div>
                     </a>
-                    
+
                     <a href="tel:9566298612" class="contact-card">
-                        <div class="contact-icon">📱</div>
+                        <div class="contact-icon" aria-hidden="true">P</div>
                         <div class="contact-info">
                             <h4>PHONE</h4>
                             <p>+91 9566298612</p>
                         </div>
                     </a>
-                    
-                    <a href="https://www.linkedin.com/in/anandhamaye-kishore-7620491a2" target="_blank" class="contact-card">
-                        <div class="contact-icon">🔗</div>
+
+                    <a href="https://www.linkedin.com/in/anandhamaye-kishore-7620491a2" target="_blank"
+                        class="contact-card">
+                        <div class="contact-icon" aria-hidden="true">L</div>
                         <div class="contact-info">
                             <h4>LINKEDIN</h4>
                             <p>anandhamaye-kishore</p>
                         </div>
                     </a>
-                    
-                    <a href="https://www.instagram.com/futuresai_official?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="contact-card">
-                        <div class="contact-icon">📸</div>
+
+                    <a href="https://www.instagram.com/futuresai_official?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
+                        target="_blank" class="contact-card">
+                        <div class="contact-icon" aria-hidden="true">I</div>
                         <div class="contact-info">
                             <h4>INSTAGRAM</h4>
                             <p>@futuresai_official</p>
@@ -170,7 +268,7 @@
                     </a>
                 </div>
             </div>
-            
+
             <footer class="main-footer">
                 <p>&copy; 2024 MAYE PORTFOLIO. ALL RIGHTS RESERVED.</p>
             </footer>
@@ -178,4 +276,5 @@
     </div>
     <script type="module" src="/main.js"></script>
 </body>
+
 </html>
